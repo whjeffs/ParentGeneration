@@ -1,0 +1,88 @@
+# CIF file created by ISOCIF, version 3.1.3               
+# Space Group:  15 C2/c       C2h-6
+# Space-group preferences: monoclinic axes a(b)c, monoclinic cell choice 1
+# Lattice parameters: a= 8.49470, b= 8.30640, c= 21.64250, alpha= 90.00000, beta= 96.15000, gamma= 90.00000
+# Sn1 4e (0,y,1/4), y=-0.31057
+# Br1 8f (x,y,z), x=-0.00905, y= 0.29570, z=-0.38786
+# Br2 8f (x,y,z), x=-0.23052, y= 0.08288, z=-0.25923
+# Br3 8f (x,y,z), x= 0.00905, y= 0.29570, z=-0.11214
+# Br4 8f (x,y,z), x= 0.23052, y= 0.08288, z=-0.24077
+# O1 8f (x,y,z), x= 0.37860, y= 0.38170, z=-0.45660
+# N1 8f (x,y,z), x= 0.36720, y= 0.41150, z=-0.39520
+# H1A 8f (x,y,z), x= 0.28000, y= 0.39420, z=-0.38700
+# H1B 8f (x,y,z), x=-0.11140, y= 0.00300, z=-0.38710
+# C2 8f (x,y,z), x= 0.26630, y= 0.48710, z=-0.49430
+# H2A 8f (x,y,z), x= 0.29190, y= 0.48836, z= 0.46357
+# H2B 8f (x,y,z), x=-0.22671, y= 0.09439, z=-0.47774
+# H2C 8f (x,y,z), x= 0.16052, y= 0.44715, z=-0.49330
+# C1 8f (x,y,z), x= 0.48230, y= 0.30140, z=-0.35940
+# H1C 8f (x,y,z), x= 0.46188, y= 0.19251, z=-0.37283
+# H1D 8f (x,y,z), x= 0.47082, y= 0.31004, z=-0.31588
+# H1E 8f (x,y,z), x=-0.41186, y= 0.33083, z=-0.36651
+
+data_isocif-output
+_audit_creation_method ISOCIF
+
+_cell_length_a     8.49470
+_cell_length_b     8.30640
+_cell_length_c     21.64250
+_cell_angle_alpha  90.00000
+_cell_angle_beta   96.15000
+_cell_angle_gamma  90.00000
+_cell_volume       1518.31421
+
+_symmetry_space_group_name_H-M "C 1 2/c 1"
+_symmetry_Int_Tables_number 15
+_space_group.reference_setting '015:-C 2yc'
+_space_group.transform_Pp_abc a,b,c;0,0,0
+
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 x,y,z
+2 -x,y,-z+1/2
+3 -x,-y,-z
+4 x,-y,z+1/2
+5 x+1/2,y+1/2,z
+6 -x+1/2,y+1/2,-z+1/2
+7 -x+1/2,-y+1/2,-z
+8 x+1/2,-y+1/2,z+1/2
+
+loop_
+_atom_type_symbol
+Sn    
+Br    
+O     
+N     
+H     
+C     
+
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+_atom_site_fract_symmform
+Sn1 Sn   4 e  0.00000  0.68943  0.25000  1.00000 0,Dy,0   
+Br1 Br   8 f -0.00905  0.29570  0.61214  1.00000 Dx,Dy,Dz 
+Br2 Br   8 f  0.76948  0.08288  0.74077  1.00000 Dx,Dy,Dz 
+Br3 Br   8 f  0.00905  0.29570  0.88786  1.00000 Dx,Dy,Dz 
+Br4 Br   8 f  0.23052  0.08288  0.75923  1.00000 Dx,Dy,Dz 
+O1  O    8 f  0.37860  0.38170  0.54340  1.00000 Dx,Dy,Dz 
+N1  N    8 f  0.36720  0.41150  0.60480  1.00000 Dx,Dy,Dz 
+H1A H    8 f  0.28000  0.39420  0.61300  1.00000 Dx,Dy,Dz 
+H1B H    8 f  0.88860  0.00300  0.61290  1.00000 Dx,Dy,Dz 
+C2  C    8 f  0.26630  0.48710  0.50570  1.00000 Dx,Dy,Dz 
+H2A H    8 f  0.29190  0.48836  0.46357  1.00000 Dx,Dy,Dz 
+H2B H    8 f  0.77329  0.09439  0.52226  1.00000 Dx,Dy,Dz 
+H2C H    8 f  0.16052  0.44715  0.50670  1.00000 Dx,Dy,Dz 
+C1  C    8 f  0.48230  0.30140  0.64060  1.00000 Dx,Dy,Dz 
+H1C H    8 f  0.46188  0.19251  0.62717  1.00000 Dx,Dy,Dz 
+H1D H    8 f  0.47082  0.31004  0.68412  1.00000 Dx,Dy,Dz 
+H1E H    8 f  0.58814  0.33083  0.63349  1.00000 Dx,Dy,Dz 
+
+# end of cif
