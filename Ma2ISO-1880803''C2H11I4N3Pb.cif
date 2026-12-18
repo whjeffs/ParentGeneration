@@ -1,0 +1,62 @@
+data_TuMAPbI4
+
+
+loop_
+_chemical_name_common            ?
+
+
+loop_
+_space_group_crystal_system      orthorhombic
+_space_group_IT_number           74
+_space_group_name_H-M_alt        'I m m a'
+
+
+loop_
+_space_group_symop_operation_xyz
+'x, y, z'
+'-x, -y+1/2, z'
+'-x, y+1/2, -z'
+'x, -y, -z'
+'x+1/2, y+1/2, z+1/2'
+'-x+1/2, -y+1, z+1/2'
+'-x+1/2, y+1, -z+1/2'
+'x+1/2, -y+1/2, -z+1/2'
+'-x, -y, -z'
+'x, y-1/2, -z'
+'x, -y-1/2, z'
+'-x, y, z'
+'-x+1/2, -y+1/2, -z+1/2'
+'x+1/2, y, -z+1/2'
+'x+1/2, -y, z+1/2'
+'-x+1/2, y+1/2, z+1/2'
+_cell_length_a                   6.4937(5)
+_cell_length_b                   12.5005(9)
+_cell_length_c                   18.9276(19)
+_cell_angle_alpha                90
+_cell_angle_beta                 90
+_cell_angle_gamma                90
+_cell_volume                     1536.4(2)
+_computing_data_collection       'Software for IPDS-II, Fa. Stoe'
+_computing_data_reduction        'Software for IPDS-II, Fa. Stoe'
+
+
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_adp_type
+_atom_site_occupancy
+_atom_site_site_symmetry_order
+_atom_site_calc_flag
+_atom_site_refinement_flags_posn
+_atom_site_refinement_flags_adp
+_atom_site_refinement_flags_occupancy
+_atom_site_disorder_assembly
+_atom_site_disorder_group
+Pb01	Pb	0.0000	0.0000	0.5000	0.0545(3)	Uani	1	4	d	S	T	P	.	.
+I001	I	0.0000	0.04338(17)	0.33428(6)	0.0828(5)	Uani	1	2	d	S	T	P	.	.
+I002	I	0.0000	0.2500	0.52770(12)	0.0896(7)	Uani	1	4	d	S	T	P	.	.
+I003	I	0.0000	0.0000	0.0000	0.0888(7)	Uani	1	4	d	S	T	P	.	.
