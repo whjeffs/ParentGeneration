@@ -36,6 +36,8 @@ import os
 import time
 import itertools
 import numpy as np
+import csv
+import threading
 from fractions import Fraction
 from pathlib import Path
 
@@ -98,38 +100,169 @@ class Isopy:
         self.isocif_warnings = [] # ISOCIF disorder/occupancy warnings for current CIF
         self.isocif_messages = [] # raw text snippets mentioning disorder/occupancy
         self.isocif_rejection_reasons = [] # warnings indicating disorder/overlapping sites
+        self._request_lock = threading.Lock()
+        self._request_semaphore = threading.BoundedSemaphore(10)
+        self._request_times = []
         
         # Rate limit all session posts and gets (max 10 requests per 10 seconds)
         original_post = self.session.post
         def rate_limited_post(*args, **kwargs):
-            self._rate_limit()
-            return original_post(*args, **kwargs)
+            with self._request_semaphore:
+                self._rate_limit()
+                return original_post(*args, **kwargs)
         self.session.post = rate_limited_post
 
         original_get = self.session.get
         def rate_limited_get(*args, **kwargs):
-            self._rate_limit()
-            return original_get(*args, **kwargs)
+            with self._request_semaphore:
+                self._rate_limit()
+                return original_get(*args, **kwargs)
         self.session.get = rate_limited_get
         pass
 
 
     def _rate_limit(self):
         """Ensures at most 10 requests are made to the server in any 10-second window."""
-        if not hasattr(self, '_request_times'):
-            self._request_times = []
-        now = time.time()
-        # Keep only timestamps within the last 10 seconds
-        self._request_times = [t for t in self._request_times if now - t < 10.0]
-        if len(self._request_times) >= 10:
-            sleep_time = 10.0 - (now - self._request_times[0])
-            if sleep_time > 0:
-                if self.verbose:
-                    print(f"Rate limit: sleeping for {sleep_time:.2f} seconds to protect server...")
-                time.sleep(sleep_time)
+        with self._request_lock:
             now = time.time()
             self._request_times = [t for t in self._request_times if now - t < 10.0]
-        self._request_times.append(time.time())
+            if len(self._request_times) >= 10:
+                sleep_time = 10.0 - (now - self._request_times[0])
+                if sleep_time > 0:
+                    if self.verbose:
+                        print(f"Rate limit: sleeping for {sleep_time:.2f} seconds to protect server...")
+                    time.sleep(sleep_time)
+                now = time.time()
+                self._request_times = [t for t in self._request_times if now - t < 10.0]
+            self._request_times.append(time.time())
+
+
+    @staticmethod
+    def _check_http_response(response, context):
+        """Raise instead of treating an HTTP error page as an ISOTROPY result."""
+        status = getattr(response, "status_code", None)
+        body = getattr(response, "content", b"") or b""
+        text = body[:2000].decode("utf-8", errors="replace")
+        lowered = text.lower()
+        if status != 200:
+            raise ConnectionError(
+                f"{context} returned HTTP {status}: {text[:500].strip()}")
+        if ("forbidden" in lowered or "too many requests" in lowered
+                or "access denied" in lowered or "service unavailable" in lowered
+                or "temporarily unavailable" in lowered):
+            raise ConnectionError(
+                f"{context} returned an error page instead of an ISOTROPY result: "
+                f"{text[:500].strip()}")
+
+
+    @staticmethod
+    def _cif_tokens(text):
+        """Tokenize the ordinary CIF values needed to inspect atom-site loops."""
+        token_re = re.compile(r"'(?:[^']*)'|\"(?:[^\"]*)\"|#[^\n]*|[^\s#]+")
+        tokens = []
+        in_text_field = False
+        for line in text.splitlines():
+            if line.startswith(";"):
+                in_text_field = not in_text_field
+                continue
+            if in_text_field:
+                continue
+            for match in token_re.finditer(line):
+                token = match.group(0)
+                if token.startswith("#"):
+                    break
+                if len(token) >= 2 and token[0] == token[-1] and token[0] in "'\"":
+                    token = token[1:-1]
+                tokens.append(token)
+        return tokens
+
+
+    @staticmethod
+    def _cif_number(value):
+        """Read a CIF number, including an optional parenthesized uncertainty."""
+        match = re.match(
+            r"^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?)(?:\(\d+\))?$",
+            value)
+        return float(match.group(1)) if match else None
+
+
+    @classmethod
+    def _inspect_cif_sites(cls, content):
+        """Return atom-site occupancy conflicts, or a parsing error if not CIF."""
+        if isinstance(content, bytes):
+            text = content.decode("utf-8", errors="replace")
+        else:
+            text = str(content)
+        if re.search(r"<!doctype\s+html|<html\b", text[:2000], re.IGNORECASE):
+            raise ConnectionError("ISOCIF returned HTML instead of a CIF file.")
+
+        tokens = cls._cif_tokens(text)
+        atom_sites = []
+        i = 0
+        while i < len(tokens):
+            if tokens[i].lower() != "loop_":
+                i += 1
+                continue
+            i += 1
+            tags = []
+            while i < len(tokens) and tokens[i].startswith("_"):
+                tags.append(tokens[i].lower())
+                i += 1
+            if "_atom_site_label" not in tags:
+                while i < len(tokens) and tokens[i].lower() != "loop_" and not tokens[i].startswith("_") and not tokens[i].lower().startswith(("data_", "save_")):
+                    i += 1
+                continue
+
+            values = []
+            while i < len(tokens):
+                token = tokens[i]
+                if (token.lower() == "loop_" or token.startswith("_")
+                        or token.lower().startswith(("data_", "save_"))):
+                    break
+                values.append(token)
+                i += 1
+            if not tags or len(values) % len(tags):
+                raise ConnectionError("Malformed atom-site loop in ISOCIF CIF response.")
+
+            index = {tag: n for n, tag in enumerate(tags)}
+            required = ("_atom_site_fract_x", "_atom_site_fract_y", "_atom_site_fract_z")
+            if any(tag not in index for tag in required):
+                raise ConnectionError("CIF atom-site loop is missing fractional coordinates.")
+            occupancy_index = index.get("_atom_site_occupancy")
+            label_index = index["_atom_site_label"]
+            for start in range(0, len(values), len(tags)):
+                row = values[start:start + len(tags)]
+                label = row[label_index]
+                coords = [cls._cif_number(row[index[tag]]) for tag in required]
+                if any(coord is None for coord in coords):
+                    raise ConnectionError(f"CIF has invalid fractional coordinates for site {label}.")
+                occupancy = (1.0 if occupancy_index is None
+                             else cls._cif_number(row[occupancy_index]))
+                if occupancy is None:
+                    raise ConnectionError(f"CIF has unknown or invalid occupancy for site {label}.")
+                wrapped = tuple(round(value % 1.0, 5) % 1.0 for value in coords)
+                atom_sites.append((label, wrapped, occupancy))
+
+        if not atom_sites:
+            raise ConnectionError("ISOCIF response has no parseable CIF atom-site loop.")
+
+        reasons = []
+        for label, _, occupancy in atom_sites:
+            if occupancy < 0.99999:
+                reasons.append(f"Site {label} has partial occupancy ({occupancy:g}).")
+            elif occupancy > 1.00001:
+                reasons.append(f"Site {label} has occupancy greater than 1 ({occupancy:g}).")
+
+        coincident = {}
+        for label, coords, occupancy in atom_sites:
+            coincident.setdefault(coords, []).append((label, occupancy))
+        for sites in coincident.values():
+            total = sum(occupancy for _, occupancy in sites)
+            if len(sites) > 1 and total > 1.00001:
+                labels = ", ".join(label for label, _ in sites)
+                reasons.append(
+                    f"Coincident atom sites {labels} have combined occupancy {total:g}.")
+        return reasons
 
 
     def _upload_cif(self, cif, uploadurl, verbose = False) -> str:
@@ -149,28 +282,23 @@ class Isopy:
             ConnectionError: The server was unable to handle the request
         """
 
-        f = open(cif, 'rb') #Open the file we want to upload iterates
-        up = {'toProcess': (cif, f), }  # Upload key
-        posted = self.session.post(uploadurl, files=up) #actually upload the file
-        check = posted.status_code # make sure that the connection was properly established
+        with open(cif, 'rb') as f:
+            up = {'toProcess': (os.path.basename(cif), f)}
+            posted = self.session.post(uploadurl, files=up)
+        self._check_http_response(posted, "ISOCIF upload")
 
         if verbose:
             print('Attempting to establish contact with ISOTROPY server')
-        if check == 200:
-            if verbose:
-                print('Contact Established. Proceeding to upload file')
-        else:
-            raise ConnectionError("ConnectionError. Terminating connection. \n"+
-                                         f"Response Code: {check}\n"+
-                                         f"Error Message: {posted.text}"+
-                                         f" {uploadurl}")
+        if verbose:
+            print('Contact Established. Proceeding to upload file')
 
         out = posted.text #Grab the html as a text response from the server
-        f.close() #close the file, we don't need it anymore
-        start = out.index("VALUE=") ###This gets an index from an HTTP form (VALUE)
-        start = out.index('"', start + 1) + 1
-        end = out.index('"', start) ### This is the end of .iso file
-        fname = out[start:end] ### This is the entire name of the .iso file
+        match = re.search(r'VALUE\s*=\s*["\']([^"\']+)["\']', out, re.IGNORECASE)
+        if not match:
+            raise ConnectionError(
+                "ISOCIF upload response did not contain the expected file token; "
+                "the server response was not a valid upload form.")
+        fname = match.group(1)
 
         return fname
 
@@ -365,9 +493,11 @@ class Isopy:
         if not up: #populate up if it is empty
             up = {'filename': fname, 'input': 'uploadcif'}
             out = self.session.post(self.site_Dict["ISOCIF"][-1], up)
+            self._check_http_response(out, "ISOCIF form request")
             line_iter = out.iter_lines()
         else:
             out = self.session.post(self.site_Dict["ISOCIF"][-1], up)
+            self._check_http_response(out, "ISOCIF form request")
             line_iter = out.iter_lines()
 
         data = {}
@@ -403,22 +533,14 @@ class Isopy:
         """
         out = self.session.post(ISO_FORM_SITE, data=data)
 
-        
-        
         if "isocif" in ISO_FORM_SITE: # this is for ISOCIF
-            lines = out.content.split(b'\n')
-            occupancy_lines = list(filter(lambda n: b'Dx' in n, lines))
-            occupancy_vals = [float(i.split()[-2]) for i in occupancy_lines]
-            
-#            print(occupancy_vales)
-#            if min(occupancy_vals) < 0.95:
-#                if self.verbose:
-#                    print(f"Occupancy distortion detected! \n Check this file: {outfilename}")
-                    
-#               self.badFileQ = True
-            f = open(outfilename,"wb") 
-            f.write(out.content)
-            f.close()
+            self._check_http_response(out, "ISOCIF save request")
+            site_issues = self._inspect_cif_sites(out.content)
+            if site_issues:
+                return {"status": "discarded", "reasons": site_issues}
+            with open(outfilename, "wb") as f:
+                f.write(out.content)
+            return {"status": "cleaned", "output": outfilename}
             
         else: # This is for ISODISTORT
             txtlst = [lin for lin in re.split(rb'\n|</b>|<b>',out.content.strip(b"</b>"))[43:-7] if lin != b'']
@@ -453,7 +575,8 @@ class Isopy:
 
         Returns
         -------
-        None.
+        dict
+            A result with status ``cleaned``, ``discarded``, or ``error``.
 
         """
         self.isocif_warnings = []
@@ -486,42 +609,70 @@ class Isopy:
                              "valid option. See self.isocif_opts for a list "+\
                              "of valid options")
 
-        step = self._upload_cif(fpath, self.site_Dict['ISOCIF'][0])
-        data = {}
+        encoded_issues = []
 
-
-        for j in options:
-            out, data = self._post_isocif(step, option = j, up = data)
-            #print(j)
-            #print(data['input'])
-            #if data["input"] == "adjust":
-            #    out, data  = self.postISOCIF(step, option = b"adjust", 
-            #                                 up = data)
-
-
-
-#        if data["input"] != "savecif":
-#            raise Exception("Final input is not 'savecif'")
-
-
-        self.isocif_rejection_reasons = [
-            warning for warning in self.isocif_warnings
-            if self._is_disorder_warning(warning)
-        ]
-        if self.isocif_rejection_reasons:
+        def fail(status, message, warnings=(), error=""):
             self.badFileQ = True
             if fpath not in self.badFileList:
                 self.badFileList.append(fpath)
-            self.error_tracker = "ISOCIF disorder/occupancy warning(s): " + "; ".join(
-                self.isocif_rejection_reasons)
-            if verbose or self.verbose:
-                print(f"Discarding {fpath}: ISOCIF reported possible disorder.")
-                for warning in self.isocif_rejection_reasons:
-                    print("  " + warning)
-            return {"status": "discarded", "input": fpath,
-                    "warnings": tuple(self.isocif_rejection_reasons)}
+            self.error_tracker = message
+            return {"status": status, "input": fpath,
+                    "output": None, "warnings": tuple(warnings),
+                    "encoded_issues": tuple(encoded_issues),
+                    "error": error or (message if status == "error" else "")}
 
-        self._post_process(data,self.site_Dict['ISOCIF'][1], foutpath)
+        # Screen the input structure locally as well as using ISOCIF. This
+        # catches fully occupied rows at identical coordinates even if the
+        # server later returns an access-denied page instead of a result.
+        try:
+            encoded_issues = self._inspect_cif_sites(Path(fpath).read_bytes())
+        except (OSError, ConnectionError) as exc:
+            return fail("error", f"Could not validate input CIF: {exc}")
+
+        try:
+            step = self._upload_cif(fpath, self.site_Dict['ISOCIF'][0])
+            data = {}
+            for j in options:
+                _, data = self._post_isocif(step, option=j, up=data)
+
+            self.isocif_rejection_reasons = [
+                warning for warning in self.isocif_warnings
+                if self._is_disorder_warning(warning)
+            ]
+            combined_issues = encoded_issues + self.isocif_rejection_reasons
+            if combined_issues:
+                reasons = []
+                if encoded_issues:
+                    reasons.append("Encoded atom-site check: " + "; ".join(encoded_issues))
+                if self.isocif_rejection_reasons:
+                    reasons.append("ISOCIF warnings: " + "; ".join(
+                        self.isocif_rejection_reasons))
+                self.error_tracker = " | ".join(reasons)
+                if verbose or self.verbose:
+                    print(f"Discarding {fpath}: encoded and ISOCIF checks completed.")
+                    for warning in encoded_issues:
+                        print("  Encoded check: " + warning)
+                    for warning in self.isocif_rejection_reasons:
+                        print("  ISOCIF: " + warning)
+                return fail("discarded", self.error_tracker,
+                            self.isocif_rejection_reasons)
+
+            saved = self._post_process(data, self.site_Dict['ISOCIF'][1], foutpath)
+            if saved and saved.get("status") == "discarded":
+                output_issues = saved.get("reasons", [])
+                self.error_tracker = "Output atom-site check: " + "; ".join(output_issues)
+                return fail("discarded", self.error_tracker,
+                            self.isocif_rejection_reasons,
+                            error="; ".join(output_issues))
+        except (ConnectionError, requests.RequestException, OSError) as exc:
+            message = str(exc)
+            if verbose or self.verbose:
+                print(f"ISOCIF failed for {fpath}: {message}")
+            if encoded_issues:
+                return fail(
+                    "discarded", "Encoded atom-site check found disorder; ISOCIF "
+                    "check failed before corroboration.", error=message)
+            return fail("error", message)
 
         if self.isocif_warnings and (verbose or self.verbose):
             print("ISOCIF disorder/occupancy warning(s):")
@@ -533,7 +684,8 @@ class Isopy:
         time.sleep(3)
 
         return {"status": "cleaned", "input": fpath, "output": foutpath,
-                "warnings": tuple(self.isocif_warnings)}
+                "warnings": tuple(self.isocif_warnings),
+                "encoded_issues": tuple(encoded_issues), "error": ""}
 
     ### Functions for ISODISTORT
     def _set_data_m3(self, out, data, var_dict = {}, selection = 1): #WIP Maybe generator (x2)
@@ -1133,29 +1285,56 @@ class Isopy:
 
         Returns
         -------
-        None.
+        list of dict
+            Per-file ISOCIF results; a CSV screening report is also written.
 
         """
         import_dir = Path(importDir)
         export_dir = Path(exportDir)
-        
-        #####################Recommended by Gemini
-        # Iterate through files
-        num_files = [f for f in import_dir.iterdir() if f.is_file()]
 
-        for file_path in num_files:
-        # file_path is already a full Path object! No need for importDir + i
-            export_file = export_dir / file_path.name
+        if ISOoption == "ISOCIF":
+            export_dir.mkdir(parents=True, exist_ok=True)
+            ordered_options = list(options)
+            ordered_options.sort(key=lambda option: option == b"savecif")
+            results = []
+            for file_path in sorted(import_dir.iterdir()):
+                if not file_path.is_file() or file_path.suffix.lower() != ".cif":
+                    continue
+                result = self.ISOCIF(
+                    str(file_path), str(export_dir / file_path.name),
+                    options=ordered_options)
+                result = result or {"status": "error", "input": str(file_path),
+                                    "output": None, "warnings": (),
+                                    "error": "ISOCIF did not return a result."}
+                if result.get("status") == "cleaned":
+                    report_status = "accepted"
+                elif result.get("status") == "discarded":
+                    report_status = "rejected_disorder"
+                else:
+                    report_status = "error"
+                export_file = export_dir / file_path.name
+                if (report_status != "accepted" and export_file.exists()
+                        and export_file.resolve() != file_path.resolve()):
+                    # A failed re-run must not leave an older CIF looking like
+                    # the current run accepted it.
+                    export_file.unlink()
+                results.append({
+                    "source_cif": file_path.name,
+                    "status": report_status,
+                    "encoded_issues": " | ".join(result.get("encoded_issues", ())),
+                    "isocif_warnings": " | ".join(result.get("warnings", ())),
+                    "error": result.get("error", "")
+                })
 
-            if ISOoption == "ISOCIF":
-                self.ISOCIF(str(file_path), str(export_file), options=options)
-
-        ### This ensures that the final option is savecif while
-        ### preserving the order the user wanted
-            if ISOoption == "ISOCIF":
-                options = sorted(options, 
-                             key=lambda x: (x == b"savecif", options.index(x)))
-        ###############################################
+            report_path = export_dir / "isocif_screening_report.csv"
+            with report_path.open("w", newline="", encoding="utf-8") as report_file:
+                writer = csv.DictWriter(
+                    report_file,
+                    fieldnames=["source_cif", "status", "encoded_issues",
+                                "isocif_warnings", "error"])
+                writer.writeheader()
+                writer.writerows(results)
+            return results
 
         ###Count the files to be collected
         num_files = [f for f in os.listdir(importDir) if os.path.isfile(os.path.join(importDir,f))] #os.listdir(importDir)
