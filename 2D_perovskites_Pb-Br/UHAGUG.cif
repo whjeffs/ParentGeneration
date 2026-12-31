@@ -1,0 +1,104 @@
+# CIF file created by ISOCIF, version 3.1.3               
+# Space Group:  14 P2_1/c     C2h-5
+# Space-group preferences: monoclinic axes a(b)c, monoclinic cell choice 1
+# Lattice parameters: a= 13.21900, b= 7.61800, c= 8.09300, alpha= 90.00000, beta= 106.82800, gamma= 90.00000
+# C1 4e (x,y,z), x= 0.29010, y=-0.42100, z= 0.11800
+# H1 4e (x,y,z), x= 0.27680, y=-0.29240, z= 0.09770
+# C2 4e (x,y,z), x= 0.34400, y=-0.45800, z= 0.30700
+# H2 4e (x,y,z), x= 0.33220, y= 0.42140, z= 0.34460
+# H3 4e (x,y,z), x= 0.33100, y=-0.36880, z= 0.38740
+# C3 4e (x,y,z), x= 0.44700, y=-0.43500, z= 0.26300
+# H4 4e (x,y,z), x= 0.47610, y=-0.31430, z= 0.28170
+# H5 4e (x,y,z), x=-0.49790, y= 0.47750, z= 0.31800
+# C4 4e (x,y,z), x= 0.39020, y=-0.47600, z= 0.07500
+# H6 4e (x,y,z), x= 0.40980, y=-0.39820, z=-0.00950
+# H7 4e (x,y,z), x= 0.39210, y= 0.39910, z= 0.04290
+# N1 4e (x,y,z), x= 0.19090, y= 0.47400, z= 0.03200
+# H8 4e (x,y,z), x= 0.13590, y=-0.48430, z= 0.06600
+# H9 4e (x,y,z), x= 0.20200, y= 0.35880, z= 0.06250
+# H10 4e (x,y,z), x= 0.17580, y= 0.48340, z=-0.08510
+# Cl1 4e (x,y,z), x= 0.21900, y= 0.07220, z= 0.14940
+# Cl2 4e (x,y,z), x=-0.03920, y= 0.19150, z= 0.28400
+# Pb1 2a (0,0,0)
+# Cl1B 4e (x,y,z), x=-0.21900, y=-0.07220, z=-0.14940
+# Cl2A 4e (x,y,z), x= 0.03920, y=-0.30850, z= 0.21600
+# Cl2B 4e (x,y,z), x= 0.03920, y=-0.19150, z=-0.28400
+# Cl2C 4e (x,y,z), x=-0.03920, y= 0.30850, z=-0.21600
+# Pb1A 2a (0,0,0)
+# Pb3 2a (0,0,0)
+
+data_isocif-output
+_audit_creation_method ISOCIF
+
+_cell_length_a     13.21900
+_cell_length_b     7.61800
+_cell_length_c     8.09300
+_cell_angle_alpha  90.00000
+_cell_angle_beta   106.82800
+_cell_angle_gamma  90.00000
+_cell_volume       780.08492
+
+_symmetry_space_group_name_H-M "P 1 21/c 1"
+_symmetry_Int_Tables_number 14
+_space_group.reference_setting '014:-P 2ybc'
+_space_group.transform_Pp_abc a,b,c;0,0,0
+
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 x,y,z
+2 -x,y+1/2,-z+1/2
+3 -x,-y,-z
+4 x,-y+1/2,z+1/2
+
+loop_
+_atom_type_symbol
+C     
+H     
+N     
+Cl    
+Pb    
+
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+_atom_site_fract_symmform
+C1   C    4 e  0.29010  0.57900  0.11800  1.00000 Dx,Dy,Dz 
+H1   H    4 e  0.27680  0.70760  0.09770  1.00000 Dx,Dy,Dz 
+C2   C    4 e  0.34400  0.54200  0.30700  1.00000 Dx,Dy,Dz 
+H2   H    4 e  0.33220  0.42140  0.34460  1.00000 Dx,Dy,Dz 
+H3   H    4 e  0.33100  0.63120  0.38740  1.00000 Dx,Dy,Dz 
+C3   C    4 e  0.44700  0.56500  0.26300  1.00000 Dx,Dy,Dz 
+H4   H    4 e  0.47610  0.68570  0.28170  1.00000 Dx,Dy,Dz 
+H5   H    4 e  0.50210  0.47750  0.31800  1.00000 Dx,Dy,Dz 
+C4   C    4 e  0.39020  0.52400  0.07500  1.00000 Dx,Dy,Dz 
+H6   H    4 e  0.40980  0.60180 -0.00950  1.00000 Dx,Dy,Dz 
+H7   H    4 e  0.39210  0.39910  0.04290  1.00000 Dx,Dy,Dz 
+N1   N    4 e  0.19090  0.47400  0.03200  1.00000 Dx,Dy,Dz 
+H8   H    4 e  0.13590  0.51570  0.06600  1.00000 Dx,Dy,Dz 
+H9   H    4 e  0.20200  0.35880  0.06250  1.00000 Dx,Dy,Dz 
+H10  H    4 e  0.17580  0.48340 -0.08510  1.00000 Dx,Dy,Dz 
+Cl1  Cl   4 e  0.21900  0.07220  0.14940  1.00000 Dx,Dy,Dz 
+Cl2  Cl   4 e -0.03920  0.19150  0.28400  1.00000 Dx,Dy,Dz 
+Pb1  Pb   2 a  0.00000  0.00000  0.00000  1.00000 0,0,0    
+Cl1B Cl   4 e  0.78100 -0.07220  0.85060  1.00000 Dx,Dy,Dz 
+Cl2A Cl   4 e  0.03920  0.69150  0.21600  1.00000 Dx,Dy,Dz 
+Cl2B Cl   4 e  0.03920  0.80850  0.71600  1.00000 Dx,Dy,Dz 
+Cl2C Cl   4 e -0.03920  0.30850  0.78400  1.00000 Dx,Dy,Dz 
+Pb1A Pb   2 a  0.00000  0.00000  0.00000  1.00000 0,0,0    
+Pb3  Pb   2 a  0.00000  0.00000  0.00000  1.00000 0,0,0    
+
+_iso_perovskite_avgapical_bondlength Mean[{}]
+_iso_perovskite_avgequatorial_bondlength Mean[{}]
+_iso_perovskite_interlayer_spacing 13.219
+_iso_perovskite_parent2child_basis_DJ {{1.,0.,0.},{0.,1.,1.},{0.,1.,-1.}}
+_iso_perovskite_parent2child_basis_closest {{1.,0.,0.},{0.,1.,1.},{0.,1.,-1.}}
+_iso_perovskite_framework_atoms {Pb,Cl}
+
+# end of cif

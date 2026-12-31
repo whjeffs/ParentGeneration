@@ -1,0 +1,156 @@
+# CIF file created by ISOCIF, version 3.1.3               
+# Space Group:  71 Immm       D2h-25
+# Space-group preferences: orthorhombic axes abc
+# Lattice parameters: a= 5.69320, b= 5.69320, c= 45.17900, alpha= 90.00000, beta= 90.00000, gamma= 90.00000
+# Pb1 2b (0,1/2,1/2)
+# Pb2 4j (1/2,0,z), z= 0.13134
+# Cl1 2a (0,0,0)
+# Cl2 2c (1/2,1/2,0)
+# Cl3 4j (1/2,0,z), z= 0.06336
+# Cl4 4i (0,0,z), z= 0.13380
+# Cl5 4i (0,0,z), z=-0.36630
+# Cl6 4j (1/2,0,z), z= 0.18957
+# Cl7 4i (0,0,z), z=-0.13380
+# Pb3 4j (1/2,0,z), z=-0.13134
+# Cl8 4j (1/2,0,z), z=-0.06336
+# Cl9 4j (1/2,0,z), z=-0.18957
+# Cl10 4i (0,0,z), z= 0.36630
+# Pb4 2b (0,1/2,1/2)
+# Pb5 2b (0,1/2,1/2)
+# Pb6 4j (1/2,0,z), z= 0.13134
+# Pb7 4j (1/2,0,z), z= 0.13134
+# Pb8 4j (1/2,0,z), z=-0.13134
+# Pb9 4j (1/2,0,z), z=-0.13134
+# Cl11 2a (0,0,0)
+# Cl12 2c (1/2,1/2,0)
+# Cl13 4i (0,0,z), z= 0.13380
+# Cl14 4i (0,0,z), z=-0.13380
+# Cl15 4i (0,0,z), z=-0.36630
+# Cl16 4i (0,0,z), z= 0.36630
+# C1? 16o (x,y,z), x=-0.04900, y= 0.46500, z= 0.20750
+# H1D? 16o (x,y,z), x=-0.02655, y= 0.29702, z= 0.21022
+# H1E? 16o (x,y,z), x=-0.21350, y=-0.49742, z= 0.21008
+# C2? 16o (x,y,z), x= 0.10500, y=-0.39500, z= 0.22870
+# H2A? 16o (x,y,z), x= 0.25895, y=-0.46344, z= 0.22947
+# H2B? 16o (x,y,z), x= 0.03643, y=-0.39616, z= 0.24807
+# H2C? 16o (x,y,z), x= 0.11696, y=-0.23556, z= 0.22177
+# N2? 16o (x,y,z), x=-0.07100, y= 0.42500, z= 0.05580
+# H2D? 16o (x,y,z), x=-0.04213, y= 0.27354, z= 0.05890
+# H2E? 16o (x,y,z), x=-0.03504, y= 0.46163, z= 0.03717
+# H2F? 16o (x,y,z), x=-0.22308, y= 0.45361, z= 0.05891
+# C3? 16o (x,y,z), x= 0.06700, y=-0.43500, z= 0.07580
+# H3A? 16o (x,y,z), x= 0.22135, y= 0.49766, z= 0.07749
+# H3B? 16o (x,y,z), x=-0.00629, y=-0.43196, z= 0.09488
+# H3C? 16o (x,y,z), x= 0.07958, y=-0.27803, z= 0.06822
+# N1? 16o (x,y,z), x= 0.03800, y=-0.45800, z= 0.17860
+# H1A? 16o (x,y,z), x= 0.13971, y=-0.34050, z= 0.18112
+# H1B? 16o (x,y,z), x=-0.08190, y=-0.40853, z= 0.16765
+# H1C? 16o (x,y,z), x= 0.10939, y= 0.42313, z= 0.16958
+
+data_isocif-output
+_audit_creation_method ISOCIF
+
+_cell_length_a     5.69320
+_cell_length_b     5.69320
+_cell_length_c     45.17900
+_cell_angle_alpha  90.00000
+_cell_angle_beta   90.00000
+_cell_angle_gamma  90.00000
+_cell_volume       1464.36552
+
+_symmetry_space_group_name_H-M "I 2/m 2/m 2/m"
+_symmetry_Int_Tables_number 71
+_space_group.reference_setting '071:-I 2 2'
+_space_group.transform_Pp_abc a,b,c;0,0,0
+
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 x,y,z
+2 x,-y,-z
+3 -x,y,-z
+4 -x,-y,z
+5 -x,-y,-z
+6 -x,y,z
+7 x,-y,z
+8 x,y,-z
+9 x+1/2,y+1/2,z+1/2
+10 x+1/2,-y+1/2,-z+1/2
+11 -x+1/2,y+1/2,-z+1/2
+12 -x+1/2,-y+1/2,z+1/2
+13 -x+1/2,-y+1/2,-z+1/2
+14 -x+1/2,y+1/2,z+1/2
+15 x+1/2,-y+1/2,z+1/2
+16 x+1/2,y+1/2,-z+1/2
+
+loop_
+_atom_type_symbol
+Pb    
+Cl    
+C     
+H     
+N     
+
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+_atom_site_fract_symmform
+Pb1  Pb   2 b  0.00000  0.50000  0.50000  1.00000 0,0,0    
+Pb2  Pb   4 j  0.50000  0.00000  0.13134  1.00000 0,0,Dz   
+Cl1  Cl   2 a  0.00000  0.00000  0.00000  1.00000 0,0,0    
+Cl2  Cl   2 c  0.50000  0.50000  0.00000  1.00000 0,0,0    
+Cl3  Cl   4 j  0.50000  0.00000  0.06336  1.00000 0,0,Dz   
+Cl4  Cl   4 i  0.00000  0.00000  0.13380  1.00000 0,0,Dz   
+Cl5  Cl   4 i  0.00000  0.00000  0.63370  1.00000 0,0,Dz   
+Cl6  Cl   4 j  0.50000  0.00000  0.18957  1.00000 0,0,Dz   
+Cl7  Cl   4 i  0.00000  0.00000  0.86620  1.00000 0,0,Dz   
+Pb3  Pb   4 j  0.50000  0.00000  0.86866  1.00000 0,0,Dz   
+Cl8  Cl   4 j  0.50000  0.00000 -0.06336  1.00000 0,0,Dz   
+Cl9  Cl   4 j  0.50000  0.00000  0.81043  1.00000 0,0,Dz   
+Cl10 Cl   4 i  0.00000  0.00000  0.36630  1.00000 0,0,Dz   
+Pb4  Pb   2 b  0.00000  0.50000  0.50000  1.00000 0,0,0    
+Pb5  Pb   2 b  0.00000  0.50000  0.50000  1.00000 0,0,0    
+Pb6  Pb   4 j  0.50000  0.00000  0.13134  1.00000 0,0,Dz   
+Pb7  Pb   4 j  0.50000  0.00000  0.13134  1.00000 0,0,Dz   
+Pb8  Pb   4 j  0.50000  0.00000  0.86866  1.00000 0,0,Dz   
+Pb9  Pb   4 j  0.50000  0.00000  0.86866  1.00000 0,0,Dz   
+Cl11 Cl   2 a  0.00000  0.00000  0.00000  1.00000 0,0,0    
+Cl12 Cl   2 c  0.50000  0.50000  0.00000  1.00000 0,0,0    
+Cl13 Cl   4 i  0.00000  0.00000  0.13380  1.00000 0,0,Dz   
+Cl14 Cl   4 i  0.00000  0.00000  0.86620  1.00000 0,0,Dz   
+Cl15 Cl   4 i  0.00000  0.00000  0.63370  1.00000 0,0,Dz   
+Cl16 Cl   4 i  0.00000  0.00000  0.36630  1.00000 0,0,Dz   
+C1?  C   16 o -0.04900  0.46500  0.20750  1.00000 Dx,Dy,Dz 
+H1D? H   16 o -0.02655  0.29702  0.21022  1.00000 Dx,Dy,Dz 
+H1E? H   16 o  0.78650  0.50258  0.21008  1.00000 Dx,Dy,Dz 
+C2?  C   16 o  0.10500  0.60500  0.22870  1.00000 Dx,Dy,Dz 
+H2A? H   16 o  0.25895  0.53656  0.22947  1.00000 Dx,Dy,Dz 
+H2B? H   16 o  0.03643  0.60384  0.24807  1.00000 Dx,Dy,Dz 
+H2C? H   16 o  0.11696  0.76444  0.22177  1.00000 Dx,Dy,Dz 
+N2?  N   16 o -0.07100  0.42500  0.05580  1.00000 Dx,Dy,Dz 
+H2D? H   16 o -0.04213  0.27354  0.05890  1.00000 Dx,Dy,Dz 
+H2E? H   16 o -0.03504  0.46163  0.03717  1.00000 Dx,Dy,Dz 
+H2F? H   16 o  0.77692  0.45361  0.05891  1.00000 Dx,Dy,Dz 
+C3?  C   16 o  0.06700  0.56500  0.07580  1.00000 Dx,Dy,Dz 
+H3A? H   16 o  0.22135  0.49766  0.07749  1.00000 Dx,Dy,Dz 
+H3B? H   16 o -0.00629  0.56804  0.09488  1.00000 Dx,Dy,Dz 
+H3C? H   16 o  0.07958  0.72197  0.06822  1.00000 Dx,Dy,Dz 
+N1?  N   16 o  0.03800  0.54200  0.17860  1.00000 Dx,Dy,Dz 
+H1A? H   16 o  0.13971  0.65950  0.18112  1.00000 Dx,Dy,Dz 
+H1B? H   16 o -0.08190  0.59147  0.16765  1.00000 Dx,Dy,Dz 
+H1C? H   16 o  0.10939  0.42313  0.16958  1.00000 Dx,Dy,Dz 
+
+_iso_perovskite_avgapical_bondlength Mean[{}]
+_iso_perovskite_avgequatorial_bondlength Mean[{}]
+_iso_perovskite_interlayer_spacing 11.4727
+_iso_perovskite_parent2child_basis_DJ {{-1.,-2.,1.},{-2.,-1.,1.},{1.,1.,-2.}}
+_iso_perovskite_parent2child_basis_closest {{0.,-1.,1.},{-1.,0.,1.},{0.,0.,-2.}}
+_iso_perovskite_framework_atoms {Pb,Cl}
+
+# end of cif

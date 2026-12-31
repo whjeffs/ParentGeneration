@@ -1,0 +1,142 @@
+# CIF file created by ISOCIF, version 3.1.3               
+# Space Group:   4 P2_1       C2-2
+# Space-group preferences: monoclinic axes a(b)c
+# Lattice parameters: a= 8.17740, b= 8.33510, c= 14.32700, alpha= 90.00000, beta= 93.60400, gamma= 90.00000
+# Pb1 2a (x,y,z), x= 0.24877, y=-0.41226, z=-0.00573
+# Br2 2a (x,y,z), x= 0.25800, y=-0.43798, z= 0.19634
+# Br1 2a (x,y,z), x=-0.44079, y= 0.39428, z=-0.00601
+# Br1A 2a (x,y,z), x= 0.06013, y= 0.27635, z=-0.00346
+# Br6A 2a (x,y,z), x= 0.25093, y=-0.36836, z=-0.22227
+# Pb2 2a (x,y,z), x=-0.24877, y= 0.08774, z= 0.00573
+# Pb3 2a (x,y,z), x=-0.24877, y= 0.08774, z= 0.00573
+# Br5 2a (x,y,z), x= 0.44079, y=-0.10572, z= 0.00601
+# Br6 2a (x,y,z), x=-0.06013, y=-0.22365, z= 0.00346
+# N2 2a (x,y,z), x= 0.33930, y= 0.16760, z= 0.17570
+# H2A 2a (x,y,z), x= 0.31800, y= 0.15540, z= 0.11300
+# H2B 2a (x,y,z), x= 0.44880, y= 0.15660, z= 0.18990
+# H2C 2a (x,y,z), x= 0.30650, y= 0.26690, z= 0.19320
+# C2 2a (x,y,z), x= 0.22150, y=-0.10450, z= 0.37570
+# H2AA 2a (x,y,z), x= 0.10270, y=-0.08730, z= 0.37010
+# H2BA 2a (x,y,z), x= 0.25880, y=-0.11080, z= 0.44190
+# H2CA 2a (x,y,z), x= 0.24790, y=-0.20490, z= 0.34440
+# C10 2a (x,y,z), x= 0.24850, y= 0.04310, z= 0.22650
+# H10A 2a (x,y,z), x= 0.26430, y=-0.06290, z= 0.19720
+# H10B 2a (x,y,z), x= 0.12990, y= 0.06810, z= 0.22130
+# C13 2a (x,y,z), x= 0.30760, y= 0.03540, z= 0.32980
+# H13 2a (x,y,z), x= 0.42800, y= 0.01320, z= 0.33370
+# C17 2a (x,y,z), x= 0.23400, y= 0.48010, z= 0.47480
+# H17 2a (x,y,z), x= 0.21770, y=-0.42210, z=-0.49300
+# C20 2a (x,y,z), x= 0.27950, y= 0.19120, z= 0.37880
+# C22 2a (x,y,z), x= 0.41110, y= 0.28800, z= 0.40940
+# H22 2a (x,y,z), x=-0.48070, y= 0.25590, z= 0.39750
+# C23 2a (x,y,z), x= 0.12280, y= 0.24520, z= 0.39670
+# H23 2a (x,y,z), x= 0.02930, y= 0.18480, z= 0.37530
+# C28 2a (x,y,z), x= 0.38740, y= 0.43030, z= 0.45690
+# H28 2a (x,y,z), x= 0.47930, y= 0.49370, z= 0.47710
+# C47 2a (x,y,z), x= 0.10350, y= 0.38560, z= 0.44520
+# H47 2a (x,y,z), x=-0.00380, y= 0.41830, z= 0.45870
+# N1 2a (x,y,z), x=-0.16600, y=-0.47850, z= 0.17800
+# H1A 2a (x,y,z), x=-0.20320, y=-0.48510, z= 0.11690
+# H1B 2a (x,y,z), x=-0.17970, y= 0.42520, z= 0.20640
+# H1C 2a (x,y,z), x=-0.05780, y=-0.45230, z= 0.18150
+# C1 2a (x,y,z), x=-0.25610, y=-0.35800, z= 0.22370
+# H1BA 2a (x,y,z), x=-0.21370, y=-0.25200, z= 0.20580
+# H1AB 2a (x,y,z), x=-0.37180, y=-0.36430, z= 0.19920
+# C3 2a (x,y,z), x=-0.25300, y=-0.36400, z= 0.31970
+# H3A 2a (x,y,z), x=-0.30640, y=-0.46320, z= 0.33900
+# H3B 2a (x,y,z), x=-0.31210, y=-0.27140, z= 0.34290
+# H3C 2a (x,y,z), x=-0.13950, y=-0.36230, z= 0.34560
+
+data_isocif-output
+_audit_creation_method ISOCIF
+
+_cell_length_a     8.17740
+_cell_length_b     8.33510
+_cell_length_c     14.32700
+_cell_angle_alpha  90.00000
+_cell_angle_beta   93.60400
+_cell_angle_gamma  90.00000
+_cell_volume       974.58917
+
+_symmetry_space_group_name_H-M "P 1 21 1"
+_symmetry_Int_Tables_number 4
+_space_group.reference_setting '004:P 2yb'
+_space_group.transform_Pp_abc a,b,c;0,0,0
+
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 x,y,z
+2 -x,y+1/2,-z
+
+loop_
+_atom_type_symbol
+Pb    
+Br    
+N     
+H     
+C     
+
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+_atom_site_fract_symmform
+Pb1  Pb   2 a  0.24877  0.58774 -0.00573  1.00000 Dx,Dy,Dz 
+Br2  Br   2 a  0.25800  0.56202  0.19634  1.00000 Dx,Dy,Dz 
+Br1  Br   2 a  0.55921  0.39428 -0.00601  1.00000 Dx,Dy,Dz 
+Br1A Br   2 a  0.06013  0.27635 -0.00346  1.00000 Dx,Dy,Dz 
+Br6A Br   2 a  0.25093  0.63164  0.77773  1.00000 Dx,Dy,Dz 
+Pb2  Pb   2 a  0.75123  0.08774  0.00573  1.00000 Dx,Dy,Dz 
+Pb3  Pb   2 a  0.75123  0.08774  0.00573  1.00000 Dx,Dy,Dz 
+Br5  Br   2 a  0.44079  0.89428  0.00601  1.00000 Dx,Dy,Dz 
+Br6  Br   2 a -0.06013  0.77635  0.00346  1.00000 Dx,Dy,Dz 
+N2   N    2 a  0.33930  0.16760  0.17570  1.00000 Dx,Dy,Dz 
+H2A  H    2 a  0.31800  0.15540  0.11300  1.00000 Dx,Dy,Dz 
+H2B  H    2 a  0.44880  0.15660  0.18990  1.00000 Dx,Dy,Dz 
+H2C  H    2 a  0.30650  0.26690  0.19320  1.00000 Dx,Dy,Dz 
+C2   C    2 a  0.22150  0.89550  0.37570  1.00000 Dx,Dy,Dz 
+H2AA H    2 a  0.10270 -0.08730  0.37010  1.00000 Dx,Dy,Dz 
+H2BA H    2 a  0.25880  0.88920  0.44190  1.00000 Dx,Dy,Dz 
+H2CA H    2 a  0.24790  0.79510  0.34440  1.00000 Dx,Dy,Dz 
+C10  C    2 a  0.24850  0.04310  0.22650  1.00000 Dx,Dy,Dz 
+H10A H    2 a  0.26430 -0.06290  0.19720  1.00000 Dx,Dy,Dz 
+H10B H    2 a  0.12990  0.06810  0.22130  1.00000 Dx,Dy,Dz 
+C13  C    2 a  0.30760  0.03540  0.32980  1.00000 Dx,Dy,Dz 
+H13  H    2 a  0.42800  0.01320  0.33370  1.00000 Dx,Dy,Dz 
+C17  C    2 a  0.23400  0.48010  0.47480  1.00000 Dx,Dy,Dz 
+H17  H    2 a  0.21770  0.57790  0.50700  1.00000 Dx,Dy,Dz 
+C20  C    2 a  0.27950  0.19120  0.37880  1.00000 Dx,Dy,Dz 
+C22  C    2 a  0.41110  0.28800  0.40940  1.00000 Dx,Dy,Dz 
+H22  H    2 a  0.51930  0.25590  0.39750  1.00000 Dx,Dy,Dz 
+C23  C    2 a  0.12280  0.24520  0.39670  1.00000 Dx,Dy,Dz 
+H23  H    2 a  0.02930  0.18480  0.37530  1.00000 Dx,Dy,Dz 
+C28  C    2 a  0.38740  0.43030  0.45690  1.00000 Dx,Dy,Dz 
+H28  H    2 a  0.47930  0.49370  0.47710  1.00000 Dx,Dy,Dz 
+C47  C    2 a  0.10350  0.38560  0.44520  1.00000 Dx,Dy,Dz 
+H47  H    2 a -0.00380  0.41830  0.45870  1.00000 Dx,Dy,Dz 
+N1   N    2 a  0.83400  0.52150  0.17800  1.00000 Dx,Dy,Dz 
+H1A  H    2 a  0.79680  0.51490  0.11690  1.00000 Dx,Dy,Dz 
+H1B  H    2 a  0.82030  0.42520  0.20640  1.00000 Dx,Dy,Dz 
+H1C  H    2 a -0.05780  0.54770  0.18150  1.00000 Dx,Dy,Dz 
+C1   C    2 a  0.74390  0.64200  0.22370  1.00000 Dx,Dy,Dz 
+H1BA H    2 a  0.78630  0.74800  0.20580  1.00000 Dx,Dy,Dz 
+H1AB H    2 a  0.62820  0.63570  0.19920  1.00000 Dx,Dy,Dz 
+C3   C    2 a  0.74700  0.63600  0.31970  1.00000 Dx,Dy,Dz 
+H3A  H    2 a  0.69360  0.53680  0.33900  1.00000 Dx,Dy,Dz 
+H3B  H    2 a  0.68790  0.72860  0.34290  1.00000 Dx,Dy,Dz 
+H3C  H    2 a  0.86050  0.63770  0.34560  1.00000 Dx,Dy,Dz 
+
+_iso_perovskite_avgapical_bondlength 3.01213
+_iso_perovskite_avgequatorial_bondlength 3.00447
+_iso_perovskite_interlayer_spacing 14.327
+_iso_perovskite_parent2child_basis_DJ {{-1.,-1.,0.},{1.,-1.,0.},{0.,0.,-1.}}
+_iso_perovskite_parent2child_basis_closest {{-1.,-1.,0.},{1.,-1.,0.},{0.,0.,-1.}}
+_iso_perovskite_framework_atoms {Pb,Br}
+
+# end of cif

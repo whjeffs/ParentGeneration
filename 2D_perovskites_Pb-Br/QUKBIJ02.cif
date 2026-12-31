@@ -1,0 +1,136 @@
+# CIF file created by ISOCIF, version 3.1.3               
+# Space Group:  64 Cmca       D2h-18
+# Space-group preferences: orthorhombic axes abc
+# Lattice parameters: a= 33.78000, b= 8.20000, c= 8.19800, alpha= 90.00000, beta= 90.00000, gamma= 90.00000
+# Pb1 4a (0,0,0)
+# Br2 8d (x,0,0), x= 0.08918
+# Br3 8f (0,y,z), y=-0.31626, z= 0.18352
+# Br4 8f (0,y,z), y= 0.31626, z=-0.18352
+# Br5 8d (x,0,0), x=-0.08918
+# Pb2 4a (0,0,0)
+# Pb3 4a (0,0,0)
+# Br6 8f (0,y,z), y=-0.18374, z=-0.31648
+# Br7 8f (0,y,z), y= 0.18374, z= 0.31648
+# C1 8d (x,0,0), x= 0.35750
+# C2 16g (x,y,z), x= 0.16730, y= 0.10800, z= 0.42300
+# C3 16g (x,y,z), x= 0.20760, y= 0.12000, z= 0.44800
+# C4 16g (x,y,z), x= 0.22250, y= 0.01200, z=-0.43900
+# C5 16g (x,y,z), x=-0.30050, y= 0.40200, z=-0.35400
+# C6 16g (x,y,z), x=-0.34060, y= 0.39400, z=-0.38900
+# C7 16g (x,y,z), x=-0.39900, y= 0.47000, z= 0.49700
+# N1 16g (x,y,z), x= 0.07900, y= 0.07560, z=-0.42800
+# C8 16g (x,y,z), x=-0.33270, y= 0.39200, z=-0.42300
+# C9 16g (x,y,z), x=-0.29240, y= 0.38000, z=-0.44800
+# C10 16g (x,y,z), x=-0.27750, y= 0.48800, z= 0.43900
+# C11 16g (x,y,z), x= 0.19950, y= 0.09800, z= 0.35400
+# C12 16g (x,y,z), x= 0.15940, y= 0.10600, z= 0.38900
+# C13 16g (x,y,z), x= 0.10100, y= 0.03000, z=-0.49700
+# N2 16g (x,y,z), x=-0.42100, y= 0.42440, z= 0.42800
+# H2A? 16g (x,y,z), x= 0.15600, y= 0.18660, z= 0.34400
+# H6A? 16g (x,y,z), x=-0.35690, y= 0.31800, z=-0.32750
+# H5A? 16g (x,y,z), x=-0.28920, y= 0.32420, z=-0.27490
+# H3A? 16g (x,y,z), x= 0.22390, y= 0.20080, z= 0.39020
+# H4A? 16g (x,y,z), x= 0.24990, y= 0.00610, z=-0.42020
+# H1B? 16g (x,y,z), x= 0.08060, y= 0.00560, z=-0.33870
+# H7B? 16g (x,y,z), x= 0.09840, y= 0.04400, z= 0.40170
+# H1A? 16g (x,y,z), x= 0.05440, y= 0.07980, z=-0.46440
+# H1C? 16g (x,y,z), x= 0.08670, y= 0.18090, z=-0.39830
+# H7A? 16g (x,y,z), x=-0.40810, y= 0.35930, z= 0.46440
+
+data_isocif-output
+_audit_creation_method ISOCIF
+
+_cell_length_a     33.78000
+_cell_length_b     8.20000
+_cell_length_c     8.19800
+_cell_angle_alpha  90.00000
+_cell_angle_beta   90.00000
+_cell_angle_gamma  90.00000
+_cell_volume       2270.81321
+
+_symmetry_space_group_name_H-M "C 2/m 2/c 21/a"
+_symmetry_Int_Tables_number 64
+_space_group.reference_setting '064:-C 2ac 2'
+_space_group.transform_Pp_abc a,b,c;0,0,0
+
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 x,y,z
+2 x,-y,-z
+3 -x+1/2,y,-z+1/2
+4 -x+1/2,-y,z+1/2
+5 -x,-y,-z
+6 -x,y,z
+7 x+1/2,-y,z+1/2
+8 x+1/2,y,-z+1/2
+9 x+1/2,y+1/2,z
+10 x+1/2,-y+1/2,-z
+11 -x,y+1/2,-z+1/2
+12 -x,-y+1/2,z+1/2
+13 -x+1/2,-y+1/2,-z
+14 -x+1/2,y+1/2,z
+15 x,-y+1/2,z+1/2
+16 x,y+1/2,-z+1/2
+
+loop_
+_atom_type_symbol
+Pb    
+Br    
+C     
+N     
+H     
+
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+_atom_site_fract_symmform
+Pb1  Pb   4 a  0.00000  0.00000  0.00000  1.00000 0,0,0    
+Br2  Br   8 d  0.08918  0.00000  0.00000  1.00000 Dx,0,0   
+Br3  Br   8 f  0.00000  0.68374  0.18352  1.00000 0,Dy,Dz  
+Br4  Br   8 f  0.00000  0.31626  0.81648  1.00000 0,Dy,Dz  
+Br5  Br   8 d -0.08918  0.00000  0.00000  1.00000 Dx,0,0   
+Pb2  Pb   4 a  0.00000  0.00000  0.00000  1.00000 0,0,0    
+Pb3  Pb   4 a  0.00000  0.00000  0.00000  1.00000 0,0,0    
+Br6  Br   8 f  0.00000  0.81626  0.68352  1.00000 0,Dy,Dz  
+Br7  Br   8 f  0.00000  0.18374  0.31648  1.00000 0,Dy,Dz  
+C1   C    8 d  0.35750  0.00000  0.00000  1.00000 Dx,0,0   
+C2   C   16 g  0.16730  0.10800  0.42300  1.00000 Dx,Dy,Dz 
+C3   C   16 g  0.20760  0.12000  0.44800  1.00000 Dx,Dy,Dz 
+C4   C   16 g  0.22250  0.01200  0.56100  1.00000 Dx,Dy,Dz 
+C5   C   16 g  0.69950  0.40200  0.64600  1.00000 Dx,Dy,Dz 
+C6   C   16 g  0.65940  0.39400  0.61100  1.00000 Dx,Dy,Dz 
+C7   C   16 g  0.60100  0.47000  0.49700  1.00000 Dx,Dy,Dz 
+N1   N   16 g  0.07900  0.07560  0.57200  1.00000 Dx,Dy,Dz 
+C8   C   16 g  0.66730  0.39200  0.57700  1.00000 Dx,Dy,Dz 
+C9   C   16 g  0.70760  0.38000  0.55200  1.00000 Dx,Dy,Dz 
+C10  C   16 g  0.72250  0.48800  0.43900  1.00000 Dx,Dy,Dz 
+C11  C   16 g  0.19950  0.09800  0.35400  1.00000 Dx,Dy,Dz 
+C12  C   16 g  0.15940  0.10600  0.38900  1.00000 Dx,Dy,Dz 
+C13  C   16 g  0.10100  0.03000  0.50300  1.00000 Dx,Dy,Dz 
+N2   N   16 g  0.57900  0.42440  0.42800  1.00000 Dx,Dy,Dz 
+H2A? H   16 g  0.15600  0.18660  0.34400  1.00000 Dx,Dy,Dz 
+H6A? H   16 g  0.64310  0.31800  0.67250  1.00000 Dx,Dy,Dz 
+H5A? H   16 g  0.71080  0.32420  0.72510  1.00000 Dx,Dy,Dz 
+H3A? H   16 g  0.22390  0.20080  0.39020  1.00000 Dx,Dy,Dz 
+H4A? H   16 g  0.24990  0.00610  0.57980  1.00000 Dx,Dy,Dz 
+H1B? H   16 g  0.08060  0.00560  0.66130  1.00000 Dx,Dy,Dz 
+H7B? H   16 g  0.09840  0.04400  0.40170  1.00000 Dx,Dy,Dz 
+H1A? H   16 g  0.05440  0.07980  0.53560  1.00000 Dx,Dy,Dz 
+H1C? H   16 g  0.08670  0.18090  0.60170  1.00000 Dx,Dy,Dz 
+H7A? H   16 g  0.59190  0.35930  0.46440  1.00000 Dx,Dy,Dz 
+
+_iso_perovskite_avgapical_bondlength 3.0125
+_iso_perovskite_avgequatorial_bondlength 2.9992
+_iso_perovskite_interlayer_spacing 17.3805
+_iso_perovskite_parent2child_basis_DJ {{-1.,1.,0.},{0.,2.,1.},{1.,1.,-1.}}
+_iso_perovskite_parent2child_basis_closest {{-1.,1.,0.},{0.,2.,1.},{1.,1.,-1.}}
+_iso_perovskite_framework_atoms {Br,Pb}
+
+# end of cif

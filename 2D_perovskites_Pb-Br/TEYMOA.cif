@@ -1,0 +1,111 @@
+# CIF file created by ISOCIF, version 3.1.3               
+# Space Group:  15 C2/c       C2h-6
+# Space-group preferences: monoclinic axes a(b)c, monoclinic cell choice 1
+# Lattice parameters: a= 9.12630, b= 9.14290, c= 21.45000, alpha= 90.00000, beta= 98.65000, gamma= 90.00000
+# Pb1 4e (0,y,1/4), y=-0.16145
+# I1 8f (x,y,z), x= 0.25247, y= 0.08442, z= 0.25013
+# I2 8f (x,y,z), x=-0.43903, y= 0.34670, z= 0.39935
+# Pb1A 4e (0,y,1/4), y=-0.16145
+# Pb3 4e (0,y,1/4), y=-0.16145
+# I1A 8f (x,y,z), x= 0.25247, y= 0.08442, z= 0.25013
+# I1B 8f (x,y,z), x=-0.25247, y= 0.08442, z= 0.24987
+# I1C 8f (x,y,z), x=-0.25247, y= 0.08442, z= 0.24987
+# I2B 8f (x,y,z), x= 0.43903, y= 0.34670, z= 0.10065
+# Br1 8f (x,y,z), x= 0.30328, y= 0.04521, z=-0.47800
+# N1 8f (x,y,z), x=-0.43760, y= 0.28650, z=-0.42320
+# H1 8f (x,y,z), x=-0.34910, y= 0.24760, z=-0.42510
+# H2 8f (x,y,z), x=-0.42630, y= 0.37740, z=-0.40840
+# H3 8f (x,y,z), x=-0.49070, y= 0.28790, z=-0.46150
+# C1 8f (x,y,z), x= 0.48300, y= 0.19600, z=-0.37990
+# H4 8f (x,y,z), x=-0.46390, y= 0.10420, z=-0.37290
+# H5 8f (x,y,z), x= 0.49400, y= 0.24620, z=-0.33960
+# C2 8f (x,y,z), x= 0.34300, y= 0.16500, z=-0.39540
+# H8 8f (x,y,z), x= 0.28680, y= 0.25510, z=-0.40060
+# H9 8f (x,y,z), x= 0.31010, y= 0.10960, z=-0.36160
+# H6? 8f (x,y,z), x=-0.46040, y= 0.19920, z=-0.33780
+# H7? 8f (x,y,z), x= 0.38840, y= 0.24220, z=-0.37770
+# C3? 8f (x,y,z), x= 0.45400, y= 0.05200, z=-0.39720
+# H10? 8f (x,y,z), x= 0.41440, y= 0.00110, z=-0.36370
+# H11? 8f (x,y,z), x=-0.45540, y= 0.00390, z=-0.40400
+
+data_isocif-output
+_audit_creation_method ISOCIF
+
+_cell_length_a     9.12630
+_cell_length_b     9.14290
+_cell_length_c     21.45000
+_cell_angle_alpha  90.00000
+_cell_angle_beta   98.65000
+_cell_angle_gamma  90.00000
+_cell_volume       1769.44806
+
+_symmetry_space_group_name_H-M "C 1 2/c 1"
+_symmetry_Int_Tables_number 15
+_space_group.reference_setting '015:-C 2yc'
+_space_group.transform_Pp_abc a,b,c;0,0,0
+
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 x,y,z
+2 -x,y,-z+1/2
+3 -x,-y,-z
+4 x,-y,z+1/2
+5 x+1/2,y+1/2,z
+6 -x+1/2,y+1/2,-z+1/2
+7 -x+1/2,-y+1/2,-z
+8 x+1/2,-y+1/2,z+1/2
+
+loop_
+_atom_type_symbol
+Pb    
+I     
+Br    
+N     
+H     
+C     
+
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+_atom_site_fract_symmform
+Pb1  Pb   4 e  0.00000  0.83855  0.25000  1.00000 0,Dy,0   
+I1   I    8 f  0.25247  0.08442  0.25013  1.00000 Dx,Dy,Dz 
+I2   I    8 f  0.56097  0.34670  0.39935  1.00000 Dx,Dy,Dz 
+Pb1A Pb   4 e  0.00000  0.83855  0.25000  1.00000 0,Dy,0   
+Pb3  Pb   4 e  0.00000  0.83855  0.25000  1.00000 0,Dy,0   
+I1A  I    8 f  0.25247  0.08442  0.25013  1.00000 Dx,Dy,Dz 
+I1B  I    8 f  0.74753  0.08442  0.24987  1.00000 Dx,Dy,Dz 
+I1C  I    8 f  0.74753  0.08442  0.24987  1.00000 Dx,Dy,Dz 
+I2B  I    8 f  0.43903  0.34670  0.10065  1.00000 Dx,Dy,Dz 
+Br1  Br   8 f  0.30328  0.04521  0.52200  1.00000 Dx,Dy,Dz 
+N1   N    8 f  0.56240  0.28650  0.57680  1.00000 Dx,Dy,Dz 
+H1   H    8 f  0.65090  0.24760  0.57490  1.00000 Dx,Dy,Dz 
+H2   H    8 f  0.57370  0.37740  0.59160  1.00000 Dx,Dy,Dz 
+H3   H    8 f  0.50930  0.28790  0.53850  1.00000 Dx,Dy,Dz 
+C1   C    8 f  0.48300  0.19600  0.62010  1.00000 Dx,Dy,Dz 
+H4   H    8 f  0.53610  0.10420  0.62710  1.00000 Dx,Dy,Dz 
+H5   H    8 f  0.49400  0.24620  0.66040  1.00000 Dx,Dy,Dz 
+C2   C    8 f  0.34300  0.16500  0.60460  1.00000 Dx,Dy,Dz 
+H8   H    8 f  0.28680  0.25510  0.59940  1.00000 Dx,Dy,Dz 
+H9   H    8 f  0.31010  0.10960  0.63840  1.00000 Dx,Dy,Dz 
+H6?  H    8 f  0.53960  0.19920  0.66220  1.00000 Dx,Dy,Dz 
+H7?  H    8 f  0.38840  0.24220  0.62230  1.00000 Dx,Dy,Dz 
+C3?  C    8 f  0.45400  0.05200  0.60280  1.00000 Dx,Dy,Dz 
+H10? H    8 f  0.41440  0.00110  0.63630  1.00000 Dx,Dy,Dz 
+H11? H    8 f  0.54460  0.00390  0.59600  1.00000 Dx,Dy,Dz 
+
+_iso_perovskite_avgapical_bondlength Mean[{}]
+_iso_perovskite_avgequatorial_bondlength Mean[{}]
+_iso_perovskite_interlayer_spacing 10.725
+_iso_perovskite_parent2child_basis_DJ {{-1.,1.,0.},{-1.,-1.,0.},{0.,0.,-2.}}
+_iso_perovskite_parent2child_basis_closest {{-1.,1.,0.},{-1.,-1.,0.},{0.,0.,-1.}}
+_iso_perovskite_framework_atoms {I,Pb}
+
+# end of cif

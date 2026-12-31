@@ -1,0 +1,111 @@
+# CIF file created by ISOCIF, version 3.1.3               
+# Space Group:  14 P2_1/c     C2h-5
+# Space-group preferences: monoclinic axes a(b)c, monoclinic cell choice 1
+# Lattice parameters: a= 13.31130, b= 8.58380, c= 12.03680, alpha= 90.00000, beta= 90.40600, gamma= 90.00000
+# Pb01 4e (x,y,z), x= 0.15080, y=-0.22120, z= 0.26883
+# Br1 4e (x,y,z), x=-0.04910, y=-0.39316, z= 0.26629
+# Br2 4e (x,y,z), x= 0.25156, y= 0.48718, z= 0.24996
+# Br3 4e (x,y,z), x= 0.34764, y=-0.05997, z= 0.28762
+# Br4 4e (x,y,z), x= 0.14443, y=-0.22554, z= 0.01786
+# Pb2 4e (x,y,z), x=-0.15080, y= 0.27880, z= 0.23117
+# Pb3 4e (x,y,z), x= 0.15080, y=-0.27880, z=-0.23117
+# Br5 4e (x,y,z), x= 0.04910, y= 0.10684, z= 0.23371
+# Br6 4e (x,y,z), x= 0.14443, y=-0.27446, z=-0.48214
+# S1 4e (x,y,z), x=-0.40970, y=-0.28110, z=-0.06863
+# N1 4e (x,y,z), x=-0.12220, y=-0.18800, z= 0.03640
+# H1NA 4e (x,y,z), x=-0.09680, y=-0.16330, z=-0.03140
+# H1NB 4e (x,y,z), x=-0.07700, y=-0.24750, z= 0.07440
+# H1NC 4e (x,y,z), x=-0.13440, y=-0.09910, z= 0.07520
+# N2 4e (x,y,z), x= 0.42040, y=-0.27230, z= 0.03340
+# H2NA 4e (x,y,z), x= 0.37750, y=-0.24710, z= 0.08570
+# H2NB 4e (x,y,z), x= 0.40040, y=-0.32860, z=-0.02370
+# N3 4e (x,y,z), x=-0.45690, y=-0.14320, z= 0.12420
+# H3NA 4e (x,y,z), x=-0.49950, y=-0.11780, z= 0.17680
+# H3NB 4e (x,y,z), x=-0.39400, y=-0.11220, z= 0.12860
+# C1 4e (x,y,z), x=-0.21800, y=-0.27710, z= 0.02150
+# H1A 4e (x,y,z), x=-0.24630, y=-0.30320, z= 0.09510
+# H1B 4e (x,y,z), x=-0.20470, y=-0.37560, z=-0.01850
+# C2 4e (x,y,z), x=-0.29240, y=-0.17960, z=-0.04380
+# H2A 4e (x,y,z), x=-0.26240, y=-0.15080, z=-0.11600
+# H2B 4e (x,y,z), x=-0.30600, y=-0.08220, z=-0.00250
+# C3 4e (x,y,z), x=-0.48690, y=-0.22620, z= 0.04030
+
+data_isocif-output
+_audit_creation_method ISOCIF
+
+_cell_length_a     13.31130
+_cell_length_b     8.58380
+_cell_length_c     12.03680
+_cell_angle_alpha  90.00000
+_cell_angle_beta   90.40600
+_cell_angle_gamma  90.00000
+_cell_volume       1375.30874
+
+_symmetry_space_group_name_H-M "P 1 21/c 1"
+_symmetry_Int_Tables_number 14
+_space_group.reference_setting '014:-P 2ybc'
+_space_group.transform_Pp_abc a,b,c;0,0,0
+
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 x,y,z
+2 -x,y+1/2,-z+1/2
+3 -x,-y,-z
+4 x,-y+1/2,z+1/2
+
+loop_
+_atom_type_symbol
+Pb    
+Br    
+S     
+N     
+H     
+C     
+
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+_atom_site_fract_symmform
+Pb01 Pb   4 e  0.15080  0.77880  0.26883  1.00000 Dx,Dy,Dz 
+Br1  Br   4 e -0.04910  0.60684  0.26629  1.00000 Dx,Dy,Dz 
+Br2  Br   4 e  0.25156  0.48718  0.24996  1.00000 Dx,Dy,Dz 
+Br3  Br   4 e  0.34764 -0.05997  0.28762  1.00000 Dx,Dy,Dz 
+Br4  Br   4 e  0.14443  0.77446  0.01786  1.00000 Dx,Dy,Dz 
+Pb2  Pb   4 e  0.84920  0.27880  0.23117  1.00000 Dx,Dy,Dz 
+Pb3  Pb   4 e  0.15080  0.72120  0.76883  1.00000 Dx,Dy,Dz 
+Br5  Br   4 e  0.04910  0.10684  0.23371  1.00000 Dx,Dy,Dz 
+Br6  Br   4 e  0.14443  0.72554  0.51786  1.00000 Dx,Dy,Dz 
+S1   S    4 e  0.59030  0.71890 -0.06863  1.00000 Dx,Dy,Dz 
+N1   N    4 e  0.87780  0.81200  0.03640  1.00000 Dx,Dy,Dz 
+H1NA H    4 e -0.09680  0.83670 -0.03140  1.00000 Dx,Dy,Dz 
+H1NB H    4 e -0.07700  0.75250  0.07440  1.00000 Dx,Dy,Dz 
+H1NC H    4 e  0.86560 -0.09910  0.07520  1.00000 Dx,Dy,Dz 
+N2   N    4 e  0.42040  0.72770  0.03340  1.00000 Dx,Dy,Dz 
+H2NA H    4 e  0.37750  0.75290  0.08570  1.00000 Dx,Dy,Dz 
+H2NB H    4 e  0.40040  0.67140 -0.02370  1.00000 Dx,Dy,Dz 
+N3   N    4 e  0.54310  0.85680  0.12420  1.00000 Dx,Dy,Dz 
+H3NA H    4 e  0.50050  0.88220  0.17680  1.00000 Dx,Dy,Dz 
+H3NB H    4 e  0.60600  0.88780  0.12860  1.00000 Dx,Dy,Dz 
+C1   C    4 e  0.78200  0.72290  0.02150  1.00000 Dx,Dy,Dz 
+H1A  H    4 e  0.75370  0.69680  0.09510  1.00000 Dx,Dy,Dz 
+H1B  H    4 e  0.79530  0.62440 -0.01850  1.00000 Dx,Dy,Dz 
+C2   C    4 e  0.70760  0.82040 -0.04380  1.00000 Dx,Dy,Dz 
+H2A  H    4 e  0.73760  0.84920  0.88400  1.00000 Dx,Dy,Dz 
+H2B  H    4 e  0.69400 -0.08220 -0.00250  1.00000 Dx,Dy,Dz 
+C3   C    4 e  0.51310  0.77380  0.04030  1.00000 Dx,Dy,Dz 
+
+_iso_perovskite_avgapical_bondlength 3.01572
+_iso_perovskite_avgequatorial_bondlength 3.03773
+_iso_perovskite_interlayer_spacing 13.3113
+_iso_perovskite_parent2child_basis_DJ {{-1.,0.,0.},{0.,2.,0.},{0.,0.,-2.}}
+_iso_perovskite_parent2child_basis_closest {{-1.,0.,0.},{0.,2.,0.},{0.,0.,-2.}}
+_iso_perovskite_framework_atoms {Br,Pb}
+
+# end of cif
